@@ -1,0 +1,19 @@
+package list
+
+import (
+	"fmt"
+	"os"
+	"flag"
+	"io/fs"
+	"path/filepath"
+)
+
+func ls(args []string)(
+	path := '.'
+	fs := flag.NewFlagSet("ls", flag.ContinueOnError)
+	fs.SetOutput(io.Discard)
+	if err := fs.Parse(args); err != nil {
+		fmt.Fprintln(os.Stderr, "usage: ls [directory]")
+		os.Exit(2)
+	}
+)
